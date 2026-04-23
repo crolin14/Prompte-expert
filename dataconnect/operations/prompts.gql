@@ -1,0 +1,145 @@
+# Query to get all public prompts
+query ListPublicPrompts($limit: Int = 10, $offset: Int = 0) {
+  prompts(where: {isPublic: {eq: true}}, orderBy: [{createdAt: DESC}], limit: $limit, offset: $offset) {
+    id
+    title
+    promptText
+    description
+    createdAt
+    user {
+      displayName
+      photoUrl
+    }
+    categories {
+      category {
+        name
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to get prompts by user
+query ListUserPrompts($userId: UUID!, $limit: Int = 10, $offset: Int = 0) @auth(level: USER) {
+  prompts(where: {user: {id: {eq: $userId}}}, orderBy: [{createdAt: DESC}], limit: $limit, offset: $offset) {
+    id
+    title
+    promptText
+    description
+    isPublic
+    createdAt
+    categories {
+      category {
+        name
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to get a single prompt with details
+query GetPrompt($promptId: UUID!) {
+  prompt(id: $promptId) {
+    id
+    title
+    promptText
+    description
+    isPublic
+    createdAt
+    user {
+      id
+      displayName
+      photoUrl
+      bio
+    }
+    categories {
+      category {
+        id
+        name
+        description
+      }
+    }
+    comments(orderBy: [{createdAt: DESC}]) {
+      id
+      commentText
+      createdAt
+      user {
+        displayName
+        photoUrl
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to search prompts
+query SearchPrompts($searchTerm: String!, $limit: Int = 10, $offset: Int = 0) {
+  prompts(
+    where: {
+      _and: [
+        {isPublic: {eq: true}}
+        {
+          _or: [
+            {title: {ilike: $searchTerm}}
+            {description: {ilike: $searchTerm}}
+            {promptText: {ilike: $searchTerm}}
+          ]
+        }
+      ]
+    }
+    orderBy: [{createdAt: DESC}]
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    title
+    description
+    createdAt
+    user {
+      displayName
+      photoUrl
+    }
+    categories {
+      category {
+        name
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}

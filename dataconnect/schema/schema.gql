@@ -1,0 +1,51 @@
+# This file is used to define your data schema.
+# Data Connect uses a GraphQL-based schema to define your database tables.
+
+scalar Timestamp
+
+type User @table {
+  id: String! @primaryKey
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  bio: String
+}
+
+type Prompt @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  user: User!
+  title: String!
+  promptText: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+  description: String
+  isPublic: Boolean @default(value: false)
+}
+
+type Category @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  name: String! @unique
+  createdAt: Timestamp! @default(expr: "request.time")
+  description: String
+}
+
+type PromptCategory @table(key: ["prompt", "category"]) {
+  prompt: Prompt!
+  category: Category!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Rating @table {
+  user: User!
+  prompt: Prompt!
+  value: Int!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Comment @table {
+  id: UUID! @default(expr: "uuid_generate_v4()")
+  user: User!
+  prompt: Prompt!
+  commentText: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+}

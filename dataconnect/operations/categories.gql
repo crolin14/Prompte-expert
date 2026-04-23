@@ -1,0 +1,88 @@
+# Query to get all categories
+query ListCategories {
+  categories(orderBy: [{name: ASC}]) {
+    id
+    name
+    description
+    createdAt
+    prompts_aggregate {
+      aggregate {
+        count {
+          id
+        }
+      }
+    }
+  }
+}
+
+# Query to get category with prompts
+query GetCategory($categoryId: UUID!) {
+  category(id: $categoryId) {
+    id
+    name
+    description
+    createdAt
+    prompts(where: {isPublic: {eq: true}}, orderBy: [{createdAt: DESC}]) {
+      id
+      title
+      description
+      createdAt
+      user {
+        displayName
+        photoUrl
+      }
+      ratings_aggregate {
+        aggregate {
+          avg {
+            value
+          }
+          count {
+            value
+          }
+        }
+      }
+    }
+  }
+}
+
+# Mutation to create a category
+mutation CreateCategory($name: String!, $description: String) @auth(level: ADMIN) {
+  category_insert(data: {
+    name: $name
+    description: $description
+  }) {
+    id
+    name
+    description
+    createdAt
+  }
+}
+
+# Mutation to add prompt to category
+mutation AddPromptToCategory($promptId: UUID!, $categoryId: UUID!) @auth(level: USER) {
+  promptCategory_insert(data: {
+    prompt: {id: $promptId}
+    category: {id: $categoryId}
+  }) {
+    id
+    createdAt
+    prompt {
+      id
+      title
+    }
+    category {
+      id
+      name
+    }
+  }
+}
+
+# Mutation to remove prompt from category
+mutation RemovePromptFromCategory($promptId: UUID!, $categoryId: UUID!) @auth(level: USER) {
+  promptCategory_delete(where: {
+    prompt: {id: {eq: $promptId}}
+    category: {id: {eq: $categoryId}}
+  }) {
+    id
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prompt Expert</string>
+    <!-- Les autres valeurs Facebook (facebook_app_id, etc.) sont injectées via build.gradle.kts -->
+</resources>

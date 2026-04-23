@@ -1,0 +1,8 @@
+{
+    "dart.flutterSdkPath": null,
+    "dart.debugExternalLibraries": false,
+    "dart.debugSdkLibraries": false,
+    "files.associations": {
+        "*.dart": "dart"
+    }
+}

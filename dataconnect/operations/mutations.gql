@@ -1,0 +1,105 @@
+# Mutation to create a new prompt
+mutation CreatePrompt($title: String!, $promptText: String!, $description: String, $isPublic: Boolean = false, $categoryIds: [UUID!] = []) @auth(level: USER) {
+  prompt_insert(data: {
+    title: $title
+    promptText: $promptText
+    description: $description
+    isPublic: $isPublic
+  }) {
+    id
+    title
+    promptText
+    description
+    isPublic
+    createdAt
+    user {
+      id
+      displayName
+    }
+  }
+}
+
+# Mutation to update a prompt
+mutation UpdatePrompt($promptId: UUID!, $title: String, $promptText: String, $description: String, $isPublic: Boolean) @auth(level: USER) {
+  prompt_update(
+    where: {id: {eq: $promptId}}
+    data: {
+      title: {set: $title}
+      promptText: {set: $promptText}
+      description: {set: $description}
+      isPublic: {set: $isPublic}
+    }
+  ) {
+    id
+    title
+    promptText
+    description
+    isPublic
+    updatedAt
+  }
+}
+
+# Mutation to delete a prompt
+mutation DeletePrompt($promptId: UUID!) @auth(level: USER) {
+  prompt_delete(where: {id: {eq: $promptId}}) {
+    id
+  }
+}
+
+# Mutation to add a rating
+mutation RatePrompt($promptId: UUID!, $value: Int!) @auth(level: USER) {
+  rating_insert(data: {
+    prompt: {id: $promptId}
+    value: $value
+  }, onConflict: {
+    constraint: "rating_pkey"
+    updateColumns: ["value"]
+  }) {
+    id
+    value
+    createdAt
+    prompt {
+      id
+    }
+    user {
+      id
+    }
+  }
+}
+
+# Mutation to add a comment
+mutation CommentOnPrompt($promptId: UUID!, $commentText: String!) @auth(level: USER) {
+  comment_insert(data: {
+    prompt: {id: $promptId}
+    commentText: $commentText
+  }) {
+    id
+    commentText
+    createdAt
+    prompt {
+      id
+    }
+    user {
+      id
+      displayName
+      photoUrl
+    }
+  }
+}
+
+# Mutation to update user profile
+mutation UpdateUserProfile($displayName: String, $bio: String, $photoUrl: String) @auth(level: USER) {
+  user_update(
+    data: {
+      displayName: {set: $displayName}
+      bio: {set: $bio}
+      photoUrl: {set: $photoUrl}
+    }
+  ) {
+    id
+    displayName
+    bio
+    photoUrl
+    updatedAt
+  }
+}

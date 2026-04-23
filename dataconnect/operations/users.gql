@@ -1,0 +1,136 @@
+# Query to get current user profile
+query GetCurrentUser @auth(level: USER) {
+  user {
+    id
+    displayName
+    email
+    photoUrl
+    bio
+    createdAt
+    prompts_aggregate {
+      aggregate {
+        count {
+          id
+        }
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to get user profile by ID
+query GetUserProfile($userId: UUID!) {
+  user(id: $userId) {
+    id
+    displayName
+    photoUrl
+    bio
+    createdAt
+    prompts(where: {isPublic: {eq: true}}, orderBy: [{createdAt: DESC}], limit: 10) {
+      id
+      title
+      description
+      createdAt
+      ratings_aggregate {
+        aggregate {
+          avg {
+            value
+          }
+          count {
+          value
+        }
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to get user's favorite prompts (rated highly)
+query GetUserFavoritePrompts($userId: UUID!, $minRating: Int = 4, $limit: Int = 10) {
+  prompts(
+    where: {
+      ratings: {
+        some: {
+          user: {id: {eq: $userId}}
+          value: {gte: $minRating}
+        }
+      }
+    }
+    orderBy: [{createdAt: DESC}]
+    limit: $limit
+  ) {
+    id
+    title
+    description
+    createdAt
+    user {
+      displayName
+      photoUrl
+    }
+    categories {
+      category {
+        name
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+  }
+}
+
+# Query to get user statistics
+query GetUserStats($userId: UUID!) {
+  user(id: $userId) {
+    id
+    displayName
+    prompts_aggregate {
+      aggregate {
+        count {
+          id
+        }
+      }
+    }
+    ratings_aggregate {
+      aggregate {
+        avg {
+          value
+        }
+        count {
+          value
+        }
+      }
+    }
+    comments_aggregate {
+      aggregate {
+        count {
+          id
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+﻿class CacheOptimizationService { static Future<void> optimize() async {} }

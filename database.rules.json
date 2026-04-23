@@ -1,0 +1,117 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid",
+        
+        "profile": {
+          ".read": "$uid === auth.uid",
+          ".write": "$uid === auth.uid",
+          ".validate": "newData.hasChildren(['displayName', 'email', 'createdAt']) && newData.child('displayName').isString() && newData.child('email').isString() && newData.child('createdAt').isNumber()"
+        },
+        
+        "prompts": {
+          ".read": "$uid === auth.uid",
+          ".write": "$uid === auth.uid",
+          "$promptId": {
+            ".validate": "newData.hasChildren(['title', 'content', 'category', 'createdAt', 'tags']) && newData.child('title').isString() && newData.child('content').isString() && newData.child('category').isString() && newData.child('createdAt').isNumber() && newData.child('tags').isString()"
+          }
+        },
+        
+        "history": {
+          ".read": "$uid === auth.uid",
+          ".write": "$uid === auth.uid",
+          "$historyId": {
+            ".validate": "newData.hasChildren(['promptId', 'action', 'timestamp']) && newData.child('promptId').isString() && newData.child('action').isString() && newData.child('timestamp').isNumber()"
+          }
+        },
+        
+        "settings": {
+          ".read": "$uid === auth.uid",
+          ".write": "$uid === auth.uid",
+          ".validate": "newData.hasChildren(['theme', 'language', 'notifications']) && newData.child('theme').isString() && newData.child('language').isString() && newData.child('notifications').isBoolean()"
+        }
+      }
+    },
+    
+    "prompts": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      
+      "public": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.child('authorId').val() === auth.uid",
+        "$promptId": {
+          ".validate": "newData.hasChildren(['title', 'content', 'category', 'authorId', 'authorName', 'createdAt', 'likes', 'tags']) && newData.child('title').isString() && newData.child('content').isString() && newData.child('category').isString() && newData.child('authorId').isString() && newData.child('authorName').isString() && newData.child('createdAt').isNumber() && newData.child('likes').isNumber() && newData.child('tags').isString()"
+        }
+      },
+      
+      "templates": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || newData.child('authorId').val() === auth.uid)",
+        "$templateId": {
+          ".validate": "newData.hasChildren(['title', 'content', 'category', 'jobType', 'isPremium', 'createdAt', 'tags']) && newData.child('title').isString() && newData.child('content').isString() && newData.child('category').isString() && newData.child('jobType').isString() && newData.child('isPremium').isBoolean() && newData.child('createdAt').isNumber() && newData.child('tags').isString()"
+        }
+      }
+    },
+    
+    "categories": {
+      ".read": "auth != null",
+      ".write": "root.child('admins').child(auth.uid).exists()",
+      "$categoryId": {
+        ".validate": "newData.hasChildren(['name', 'description', 'icon', 'color', 'isActive']) && newData.child('name').isString() && newData.child('description').isString() && newData.child('icon').isString() && newData.child('color').isString() && newData.child('isActive').isBoolean()"
+      }
+    },
+    
+    "tags": {
+      ".read": "auth != null",
+      ".write": "root.child('admins').child(auth.uid).exists()",
+      "$tagId": {
+        ".validate": "newData.hasChildren(['name', 'category', 'color', 'usageCount']) && newData.child('name').isString() && newData.child('category').isString() && newData.child('color').isString() && newData.child('usageCount').isNumber()"
+      }
+    },
+    
+    "analytics": {
+      ".read": "root.child('admins').child(auth.uid).exists()",
+      ".write": "root.child('admins').child(auth.uid).exists()",
+      
+      "daily_usage": {
+        "$date": {
+          ".validate": "newData.hasChildren(['activeUsers', 'promptsCreated', 'promptsGenerated']) && newData.child('activeUsers').isNumber() && newData.child('promptsCreated').isNumber() && newData.child('promptsGenerated').isNumber()"
+        }
+      },
+      
+      "popular_tags": {
+        "$tagId": {
+          ".validate": "newData.hasChildren(['name', 'count']) && newData.child('name').isString() && newData.child('count').isNumber()"
+        }
+      }
+    },
+    
+    "admins": {
+      ".read": "false",
+      ".write": "false",
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "false"
+      }
+    },
+    
+    "system": {
+      ".read": "root.child('admins').child(auth.uid).exists()",
+      ".write": "root.child('admins').child(auth.uid).exists()",
+      
+      "maintenance": {
+        ".validate": "newData.hasChildren(['isEnabled', 'message']) && newData.child('isEnabled').isBoolean() && newData.child('message').isString()"
+      },
+      
+      "app_version": {
+        ".validate": "newData.hasChildren(['current', 'minSupported', 'updateRequired']) && newData.child('current').isString() && newData.child('minSupported').isString() && newData.child('updateRequired').isBoolean()"
+      }
+    }
+  }
+}

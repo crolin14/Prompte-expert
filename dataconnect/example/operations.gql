@@ -1,0 +1,37 @@
+# Operations for the example connector
+
+# Queries
+query GetUser($id: String!) {
+  user(id: $id) {
+    id
+    displayName
+    email
+    photoUrl
+    bio
+    createdAt
+  }
+}
+
+query ListPrompts {
+  prompts {
+    id
+    title
+    promptText
+    description
+    isPublic
+    createdAt
+    user {
+      displayName
+    }
+  }
+}
+
+# Mutations
+mutation CreatePrompt($title: String!, $promptText: String!, $description: String, $isPublic: Boolean) {
+  prompt_insert(data: {
+    title: $title,
+    promptText: $promptText,
+    description: $description,
+    isPublic: $isPublic
+  })
+}

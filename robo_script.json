@@ -1,0 +1,159 @@
+[
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "test@demo.com",
+    "elementDescriptors": [{ "text": "Email" }]
+  },
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "password123",
+    "elementDescriptors": [{ "text": "Mot de passe" }, { "text": "Password" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Connexion" }, { "text": "SIGN IN" }]
+  },
+  { "eventType": "DELAYED_MESSAGE_POSTED", "delayTime": 3000 },
+
+  // --- TEST DU GÉNÉRATEUR AVANCÉ ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Générer" }, { "text": "GENERATE" }]
+  },
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "Audit de sécurité pour une API REST",
+    "elementDescriptors": [{ "text": "Décrivez votre idée" }]
+  },
+  // Sélection d'une expertise spécifique
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Développeur" }, { "text": "Developer" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Inclure des exemples" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Meilleures pratiques" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "GÉNÉRER PROMPT" }]
+  },
+  { "eventType": "DELAYED_MESSAGE_POSTED", "delayTime": 6000 },
+
+  // --- TEST DE L'HISTORIQUE ET RECHERCHE ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Historique" }, { "text": "HISTORY" }]
+  },
+  {
+    "eventType": "VIEW_SWIPED",
+    "direction": "Up",
+    "elementDescriptors": [{ "resourceId": "history_list" }]
+  },
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "Audit",
+    "elementDescriptors": [{ "text": "Rechercher..." }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "resourceId": "star_icon" }] 
+  },
+
+  // --- TEST DU PROFIL ET SNIPPETS ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Profil" }, { "text": "PROFILE" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "GÉRER" }, { "text": "MANAGE" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Nouveau" }, { "text": "New" }]
+  },
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "Template Java",
+    "elementDescriptors": [{ "text": "Titre" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Sauvegarder" }, { "text": "Save" }]
+  },
+  { "eventType": "VIEW_CLICKED", "elementDescriptors": [{ "resourceId": "close_button" }] },
+
+  // --- TEST DES PARAMÈTRES AVANCÉS ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Paramètres" }, { "text": "SETTINGS" }]
+  },
+  // Toggle du thème Néon
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Ambiance Néon" }, { "text": "Neon Ambiance" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Langue" }, { "text": "Language" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "English" }]
+  },
+  { "eventType": "DELAYED_MESSAGE_POSTED", "delayTime": 2000 },
+
+  // --- TEST GESTION DU STOCKAGE ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Clear cache" }, { "text": "Vider le cache" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "OK" }, { "text": "CONFIRMER" }]
+  },
+
+  // --- TEST NAVIGATION DANGER ZONE ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Delete my account" }, { "text": "Supprimer mon compte" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "ANNULER" }, { "text": "CANCEL" }]
+  },
+
+  // --- TEST DU CENTRE D'AIDE ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Help Center" }, { "text": "Centre d'Aide" }]
+  },
+  {
+    "eventType": "VIEW_TEXT_CHANGED",
+    "replacementText": "Robot Test Feedback",
+    "elementDescriptors": [{ "text": "Subject" }, { "text": "Sujet" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Send Request" }, { "text": "Envoyer la demande" }]
+  },
+
+  // --- LOGOUT FINAL ---
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Profile" }, { "text": "Profil" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "Logout" }, { "text": "Déconnexion" }]
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "elementDescriptors": [{ "text": "OUI" }, { "text": "YES" }]
+  }
+]

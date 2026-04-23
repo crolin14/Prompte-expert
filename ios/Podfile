@@ -1,0 +1,50 @@
+# iOS Podfile pour PromptExpert avec Firebase
+# Firebase: ajouté — Configuration CocoaPods pour Firebase
+
+source 'https://pods-spec.appspot.com/'
+platform :ios, '13.0'  # Minimum requis pour Firebase récent
+
+# CocoaPods analytics sends network requests periodically
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  derived_xcode_path = File.expand_path(File.join('..', 'Flutter', 'flutter'), File.dirname(__FILE__))
+  unless File.exist?(derived_xcode_path)
+    raise "#{derived_xcode_path} does not exist. Make sure `flutter bin` is in your PATH"
+  end
+  derived_xcode_path
+end
+
+require File.join(flutter_root, 'packages', 'flutter_tools', 'bin', 'podhelper')
+
+flutter_ios_podfile_setup do
+  begin
+    install! 'cocoapods', :deterministic_uuids => false
+  rescue ArgumentError => e
+    raise "CocoaPods could not find compatible versions for pod. This is a duplicate of the error shown earlier in the output. Please refer to that error for resolution."
+  end
+end
+
+target 'Runner' do
+  use_frameworks! :linkage => :static
+  use_modular_headers!
+
+  flutter_install_all_ios_pods File.dirname(File.expand_path(__FILE__))
+end
+
+# Firebase: ajouté — Configuration pour les notifications push
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << '_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION'
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+    end
+  end
+end
